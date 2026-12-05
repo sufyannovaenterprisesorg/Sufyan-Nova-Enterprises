@@ -1,0 +1,598 @@
+{
+  "brandName": "Sufyan Nova",
+  "founderName": "Sufyan Khan",
+  "themePresetId": "emerald-gold",
+  "sectionOrder": [
+    "hero",
+    "pillars",
+    "values",
+    "gallery",
+    "publications",
+    "contact"
+  ],
+  "hiddenSections": [],
+  "hero": {
+    "kicker": "RESEARCH • MENTORSHIP • INNOVATION",
+    "headline": "Advancing Scientific Curiosity & Global Student Excellence.",
+    "subheadline": "Founded by pre-medical scholar and community leader Sufyan Khan in Chakdara, Pakistan, Sufyan Nova Enterprises bridges open life-science inquiry, global student consultancy, and field-tested leadership.",
+    "primaryCtaLabel": "Explore Research",
+    "secondaryCtaLabel": "Student Consultancy",
+    "studioImage": "/src/assets/images/hero_research_studio_1796450442653.jpg",
+    "studioCaption": "Sufyan Nova Research & Mentorship Studio · Chakdara, Pakistan",
+    "floatingChips": [
+      "Open Research",
+      "Global Admissions",
+      "Mentorship"
+    ],
+    "metrics": [
+      {
+        "value": "04",
+        "label": "Core Life-Science & Health Tracks"
+      },
+      {
+        "value": "WHO · Stanford",
+        "label": "Verified Surveillance & Clinical Study"
+      },
+      {
+        "value": "MOI & Full-Aid",
+        "label": "International Scholarship Navigation"
+      },
+      {
+        "value": "2-Year KPK",
+        "label": "Civic Advocacy & Flood Relief Lead"
+      }
+    ]
+  },
+  "pillars": {
+    "sectionKicker": "01 — CORE ARCHITECTURE",
+    "sectionTitle": "Three Interlocking Pillars",
+    "sectionSubtitle": "Open life-science inquiry, equitable global admissions mentorship, and grounded field leadership unified under one roof.",
+    "research": {
+      "kicker": "01 · Research Platform",
+      "title": "Exploring Life Sciences, Cognition & Public Health",
+      "description": "Open-access inquiry, literature synthesis, and scientific curiosity focused on how biological systems adapt, heal, and thrive—from synaptic neuroplasticity to WHO epidemic intelligence.",
+      "imageUrl": "/src/assets/images/pillar_research_neuro_1796450443752.jpg",
+      "topics": [
+        {
+          "label": "Neuroplasticity & Cognitive Adaptation",
+          "metric": "Manuscript Prep"
+        },
+        {
+          "label": "Epidemic Intelligence (WHO EIOS)",
+          "metric": "WHO Certified"
+        },
+        {
+          "label": "Adolescent Clinical Psychology",
+          "metric": "Stanford Study"
+        }
+      ]
+    },
+    "consultancy": {
+      "kicker": "02 · Student Consultancy",
+      "title": "Strategic Mentorship for Ambitious Students Everywhere",
+      "description": "High-impact admissions guidance, essay storytelling, and scholarship strategy helping talented scholars—especially from rural and under-resourced regions—compete globally.",
+      "imageUrl": "/src/assets/images/pillar_consultancy_library_1796450442751.jpg",
+      "proBonoStat": "Rural & Under-Resourced Access",
+      "roadmapSteps": [
+        {
+          "phase": "01",
+          "title": "Diagnostic & Fee Waivers",
+          "timing": "Weeks 1–3"
+        },
+        {
+          "phase": "02",
+          "title": "Narrative & Essay Craft",
+          "timing": "Weeks 4–10"
+        },
+        {
+          "phase": "03",
+          "title": "Common App & Scoir Aid",
+          "timing": "Weeks 11–20"
+        }
+      ]
+    },
+    "portfolio": {
+      "kicker": "03 · Founder's Portfolio",
+      "title": "Sufyan Khan — Pre-Medical Scholar, Educator & Relief Lead",
+      "description": "Sufyan Khan is a pre-medical scholar, life sciences researcher, educator, and community leader from Chakdara, Pakistan—bridging visual biology curricula, Buner flood crisis logistics, and civic advocacy.",
+      "imageUrl": "/src/assets/images/regenerated_image_1796453709843.png",
+      "highlights": [
+        {
+          "index": "01",
+          "title": "Biology Curriculum",
+          "metric": "SLPS Chakdara Lead"
+        },
+        {
+          "index": "02",
+          "title": "Career Mentorship",
+          "metric": "Acting Counselor"
+        },
+        {
+          "index": "03",
+          "title": "Buner Flood Relief",
+          "metric": "Crisis Logistics Lead"
+        },
+        {
+          "index": "04",
+          "title": "Honors & Debate",
+          "metric": "2x Top Entrance Exam"
+        }
+      ]
+    }
+  },
+  "researchSection": {
+    "headline": "Exploring Life Sciences, Cognition & Public Health",
+    "intro": "Open-access inquiry, literature synthesis, and scientific curiosity focused on how biological systems adapt, heal, and thrive.",
+    "cards": [
+      {
+        "id": "res-neuroplasticity",
+        "title": "Neuroplasticity & Cognitive Adaptation",
+        "status": "In Progress — Manuscript Preparation",
+        "description": "Investigating structural and functional neuroplasticity mechanisms, synaptic remodeling, and clinical implications for learning and recovery.",
+        "linkedWorkId": "neuroplasticity-spaced-retrieval"
+      },
+      {
+        "id": "res-epidemic-intelligence",
+        "title": "Epidemic Intelligence & Public Health Surveillance",
+        "status": "WHO Academy Certification",
+        "description": "Applying open-source intelligence frameworks (EIOS) to track emerging public health signals, outbreak detection, and community-level response strategies.",
+        "linkedWorkId": "epidemic-intelligence-eios"
+      },
+      {
+        "id": "res-adolescent-psychology",
+        "title": "Adolescent Behavioral & Clinical Psychology",
+        "status": "Stanford Medicine Coursework",
+        "description": "Synthesizing early clinical markers in youth mental health alongside evidence-based frameworks for reducing diagnostic bias in medicine.",
+        "linkedWorkId": "adolescent-clinical-psychology"
+      },
+      {
+        "id": "res-visual-biology",
+        "title": "Open Science & Visual Biology Blueprints",
+        "status": "Open-Access Resource",
+        "description": "Translating complex molecular biology, genetics, and behavioral concepts into clear, visual conceptual models for students without access to advanced labs.",
+        "linkedWorkId": "open-visual-biology-blueprints"
+      }
+    ]
+  },
+  "consultancySection": {
+    "headline": "Strategic Mentorship for Ambitious Students Everywhere",
+    "intro": "High-impact admissions guidance, essay storytelling, and scholarship strategy designed to help talented students—especially from rural and under-resourced regions—compete globally.",
+    "services": [
+      {
+        "id": "cons-global-admissions",
+        "title": "Global University Admissions Strategy",
+        "description": "End-to-end roadmap for US and international applications (Common App, Scoir, DreamApply), school list building, and need-based financial aid navigation.",
+        "track": "University Admissions",
+        "tag": "Common App · Scoir · DreamApply"
+      },
+      {
+        "id": "cons-narrative-craft",
+        "title": "Narrative & Essay Craft",
+        "description": "Turning raw personal experiences into compelling, authentic application essays and personal statements with strong hooks and human voice.",
+        "track": "Mentorship",
+        "tag": "Storytelling & Personal Voice"
+      },
+      {
+        "id": "cons-positioning",
+        "title": "Academic & Extracurricular Positioning",
+        "description": "Structuring leadership roles, independent research initiatives, and community impact into a cohesive, standout student profile.",
+        "track": "Mentorship",
+        "tag": "Research & Leadership Framing"
+      },
+      {
+        "id": "cons-fee-waiver",
+        "title": "Fee Waiver & Scholarship Access",
+        "description": "Practical guidance on securing application fee waivers, Medium of Instruction (MOI) waivers, and full-ride international scholarships.",
+        "track": "University Admissions",
+        "tag": "MOI · Fee Waivers · Full Scholarships"
+      }
+    ]
+  },
+  "portfolioSection": {
+    "headline": "Sufyan Khan — Research, Education & Civic Leadership",
+    "founderName": "Sufyan Khan",
+    "founderLocation": "Chakdara, Pakistan",
+    "founderBio": "Sufyan Khan is a pre-medical scholar, life sciences researcher, educator, and community leader from Chakdara, Pakistan. Combining academic rigor in biology and neuroscience with hands-on leadership in education and humanitarian relief, he founded Sufyan Nova Enterprises to bridge scientific discovery and equitable student mentorship."
+  },
+  "coreValuesHeader": {
+    "kicker": "02 — OPERATING PRINCIPLES",
+    "title": "Core Values",
+    "subtitle": "Five non-negotiable standards governing our research output, mentorship ethics, and operational commitments."
+  },
+  "coreValues": [
+    {
+      "id": "val-01",
+      "number": "01",
+      "title": "Evidence Over Guesswork",
+      "description": "Every research brief, admissions strategy, and field decision is anchored in primary literature and verifiable data.",
+      "iconKey": "microscope"
+    },
+    {
+      "id": "val-02",
+      "number": "02",
+      "title": "Democratized Access to Excellence",
+      "description": "High-caliber mentorship and open scientific curricula belong to ambitious learners regardless of socioeconomic starting point.",
+      "iconKey": "globe"
+    },
+    {
+      "id": "val-03",
+      "number": "03",
+      "title": "First-Principles Curiosity",
+      "description": "We strip complex biological, academic, and logistical problems down to foundational mechanisms before building solutions.",
+      "iconKey": "compass"
+    },
+    {
+      "id": "val-04",
+      "number": "04",
+      "title": "Actionable Execution",
+      "description": "Insight only matters when translated into structured study plans, testable protocols, and real-world community outcomes.",
+      "iconKey": "layers"
+    },
+    {
+      "id": "val-05",
+      "number": "05",
+      "title": "Integrity & Transparent Mentorship",
+      "description": "Students receive candid feedback, ethical guidance, and authentic voice preservation—never templated shortcuts.",
+      "iconKey": "shield"
+    }
+  ],
+  "galleryHeader": {
+    "kicker": "03 — VISUAL ARCHIVE & FIELD LOGS",
+    "title": "Research Blueprints, Scholar Milestones & Resources",
+    "subtitle": "Visual documentation spanning open visual biology blueprints, global admissions mentorship, and Buner monsoon relief logistics."
+  },
+  "gallery": [
+    {
+      "id": "gal-curriculum-notes",
+      "title": "Visual Biology & Molecular Conceptual Blueprints",
+      "category": "Educational Resources",
+      "date": "Sep 2026",
+      "metric": "SLPS Chakdara",
+      "imageUrl": "/src/assets/images/gallery_curriculum_lab_1796450444528.jpg",
+      "caption": "Translating molecular biology, genetics, and behavioral mechanisms into clear visual models for students without advanced laboratory access.",
+      "details": "Developed alongside teaching at Superior Lalazar Public School & College (SLPS Chakdara) so rural and resource-limited learners can master university-level concepts visually."
+    },
+    {
+      "id": "gal-neuro-optics",
+      "title": "Neuroplasticity & Synaptic Remodeling Synthesis",
+      "category": "Research Blueprints",
+      "date": "Nov 2026",
+      "metric": "Manuscript Prep",
+      "imageUrl": "/src/assets/images/pillar_research_neuro_1796450443752.jpg",
+      "caption": "Structural and functional neuroplasticity literature mapping focused on learning, adaptation, and clinical recovery.",
+      "details": "Ongoing manuscript synthesis connecting cellular synaptic remodeling mechanisms to clinical cognitive rehabilitation and adolescent learning."
+    },
+    {
+      "id": "gal-relief-dispatch",
+      "title": "Buner Monsoon Flood Relief & Field Logistics",
+      "category": "Research Blueprints",
+      "date": "Dec 2026",
+      "metric": "Adenzai Youth Jirga",
+      "imageUrl": "/src/assets/images/gallery_relief_logistics_1796450444447.jpg",
+      "caption": "Emergency supply chain dispatch and household aid coordination for displaced families during the Buner monsoon floods.",
+      "details": "Led frontline crisis logistics with Adenzai Youth Jirga, tracking incoming supplies, volunteer routing, and direct community distribution under urgent field conditions."
+    },
+    {
+      "id": "gal-admissions-hall",
+      "title": "Global Admissions, MOI & Fee-Waiver Guidance",
+      "category": "Student Milestones",
+      "date": "Oct 2026",
+      "metric": "Common App · Scoir",
+      "imageUrl": "/src/assets/images/pillar_consultancy_library_1796450442751.jpg",
+      "caption": "Empowering talented students from rural and under-resourced regions to navigate global university applications and full-ride aid.",
+      "details": "Structured mentorship covering Common App, Scoir, DreamApply, Medium of Instruction (MOI) waivers, application fee waivers, and authentic personal essays."
+    },
+    {
+      "id": "gal-research-studio",
+      "title": "Epidemic Intelligence (EIOS) & Clinical Bias Notes",
+      "category": "Educational Resources",
+      "date": "Aug 2026",
+      "metric": "WHO · Stanford",
+      "imageUrl": "/src/assets/images/hero_research_studio_1796450442653.jpg",
+      "caption": "Cross-disciplinary study desk integrating WHO Academy epidemic intelligence workflows and Stanford Medicine behavioral psychology notes.",
+      "details": "Applies open-source outbreak signal tracking alongside clinical psychology frameworks aimed at reducing diagnostic bias in youth mental health."
+    },
+    {
+      "id": "gal-founder-fellowship",
+      "title": "Founder's Portrait — Chakdara to Global Inquiry",
+      "category": "Student Milestones",
+      "date": "Oct 2026",
+      "metric": "KPK Civic Advocacy",
+      "imageUrl": "/src/assets/images/pillar_founder_portrait_1796450443645.jpg",
+      "caption": "Sufyan Khan — Best Debater, Leader of the Batch, Volunteer of the Year, and two-time top college scholarship entrance scorer.",
+      "details": "Recognized nationally across two years of youth advocacy with Youth Jirga Khyber Pakhtunkhwa (KPK) alongside classroom teaching and career mentorship at SLPS Chakdara."
+    }
+  ],
+  "publicationsHeader": {
+    "kicker": "04 — ARCHIVE & OUTPUT",
+    "title": "Featured Work & Publications",
+    "subtitle": "Filterable archive of life-science inquiries, open visual biology guides, and community field projects. Select any entry for full abstract and methodology."
+  },
+  "publications": [
+    {
+      "id": "neuroplasticity-spaced-retrieval",
+      "title": "Neuroplasticity & Cognitive Adaptation: Synaptic Remodeling & Recovery",
+      "category": "Research",
+      "domainTag": "Neuroplasticity",
+      "date": "Nov 2026",
+      "isoDate": "2026-11-18",
+      "readTime": "9 min read",
+      "metricLabel": "Manuscript Prep",
+      "featuredOnHome": true,
+      "summary": "Investigating structural and functional neuroplasticity mechanisms, synaptic remodeling, and clinical implications for learning and recovery.",
+      "abstract": "This manuscript-in-preparation synthesizes cellular and systems-level neuroplasticity research, examining how activity-dependent synaptic remodeling supports adaptive learning, memory consolidation, and post-injury cognitive recovery.",
+      "methodology": "Systematic cross-study synthesis of peer-reviewed neurobiology literature covering long-term potentiation, dendritic spine remodeling, and behavioral rehabilitation protocols.",
+      "keyFindings": [
+        "Structural dendritic remodeling and functional synaptic scaling act jointly to stabilize newly acquired cognitive schemas.",
+        "Timed behavioral reinforcement paired with adequate sleep windows enhances durable retention and recovery trajectories.",
+        "Translates cellular plasticity mechanisms into clear conceptual takeaways for pre-medical and psychology learners."
+      ],
+      "citation": "Khan, S. (2026). Sufyan Nova Research Series — Manuscript in Preparation."
+    },
+    {
+      "id": "epidemic-intelligence-eios",
+      "title": "Epidemic Intelligence & Public Health Surveillance via EIOS",
+      "category": "Research",
+      "domainTag": "Public Health · WHO",
+      "date": "Oct 2026",
+      "isoDate": "2026-10-22",
+      "readTime": "8 min read",
+      "metricLabel": "WHO Certified",
+      "featuredOnHome": true,
+      "summary": "Applying open-source intelligence frameworks (EIOS) to track emerging public health signals, outbreak detection, and community-level response strategies.",
+      "abstract": "Built upon WHO Academy Epidemic Intelligence from Open Sources (EIOS) training, this study brief outlines structured workflows for scanning, verifying, and escalating early infectious-disease signals across underserved regions.",
+      "methodology": "Open-source epidemiological signal triage combining multi-source event verification, regional risk contextualization, and community preparedness checklists.",
+      "keyFindings": [
+        "Early open-source signal screening bridges reporting lags before laboratory confirmation in semi-urban and rural districts.",
+        "Clear local escalation protocols connect health volunteers to municipal and public health responders faster."
+      ],
+      "citation": "Khan, S. (2026). Sufyan Nova Public Health Surveillance Notes (WHO Academy EIOS Track)."
+    },
+    {
+      "id": "adolescent-clinical-psychology",
+      "title": "Adolescent Behavioral & Clinical Psychology: Reducing Diagnostic Bias",
+      "category": "Research",
+      "domainTag": "Clinical Psychology",
+      "date": "Oct 2026",
+      "isoDate": "2026-10-08",
+      "readTime": "10 min read",
+      "metricLabel": "Stanford Coursework",
+      "featuredOnHome": true,
+      "summary": "Synthesizing early clinical markers in youth mental health alongside evidence-based frameworks for reducing diagnostic bias in medicine.",
+      "abstract": "Informed by Stanford Medicine coursework in adolescent behavioral health and diagnostic reasoning, this synthesis examines how developmental symptom presentation and clinician heuristics shape youth mental health outcomes.",
+      "methodology": "Structured review of clinical case vignettes, developmental screening guidelines, and cognitive-debiasing checklists.",
+      "keyFindings": [
+        "Early behavioral markers in adolescence require culturally sensitive baselines to avoid under-recognition or misattribution.",
+        "Structured differential checklists meaningfully lower anchoring and demographic bias during clinical intake."
+      ],
+      "citation": "Khan, S. (2026). Sufyan Nova Behavioral Health Synthesis (Stanford Medicine Coursework)."
+    },
+    {
+      "id": "open-visual-biology-blueprints",
+      "title": "Open Science & Visual Biology Blueprints for Resource-Limited Learners",
+      "category": "Research",
+      "domainTag": "Open Biology",
+      "date": "Sep 2026",
+      "isoDate": "2026-09-14",
+      "readTime": "11 min read",
+      "metricLabel": "Open-Access",
+      "featuredOnHome": true,
+      "summary": "Translating complex molecular biology, genetics, and behavioral concepts into clear, visual conceptual models for students without access to advanced labs.",
+      "abstract": "Students outside metropolitan research hubs often encounter biology strictly as dense rote definitions. This open-access library transforms molecular genetics, cellular pathways, and behavioral physiology into intuitive visual models.",
+      "methodology": "Visual diagramming and first-principles curriculum testing developed directly with secondary and pre-med learners at SLPS Chakdara.",
+      "keyFindings": [
+        "Mechanism-first visual blueprints allow students to reason through unfamiliar exam and olympiad prompts without memorizing isolated lists.",
+        "Zero-cost printable sheets operate reliably in classrooms lacking digital projection or wet-lab equipment."
+      ],
+      "citation": "Khan, S. (2026). Sufyan Nova Open Visual Biology Library."
+    },
+    {
+      "id": "global-scholarship-architecture",
+      "title": "Global Admissions, MOI & Fee-Waiver Navigation Guide",
+      "category": "Student Guides",
+      "domainTag": "Admissions Strategy",
+      "date": "Oct 2026",
+      "isoDate": "2026-10-05",
+      "readTime": "12 min read",
+      "metricLabel": "Full-Aid Playbook",
+      "featuredOnHome": true,
+      "summary": "End-to-end roadmap covering Common App, Scoir, DreamApply, Medium of Instruction (MOI) waivers, and full-ride international scholarships.",
+      "abstract": "Designed specifically for talented scholars from rural and under-resourced regions, this playbook demystifies application platforms, fee waiver requests, financial aid profiles, and authentic essay storytelling.",
+      "methodology": "Distilled from hands-on peer counseling at SLPS Chakdara and non-profit mentorship initiatives guiding international and first-generation applicants.",
+      "keyFindings": [
+        "Proactive MOI and application fee waiver requests remove financial barriers before deadlines.",
+        "Cohesive narrative framing connects local community resilience directly to global academic readiness."
+      ],
+      "citation": "Khan, S. (2026). Sufyan Nova Student Consultancy Monograph."
+    },
+    {
+      "id": "buner-flood-relief-logistics",
+      "title": "Buner Monsoon Flood Relief: Frontline Crisis & Supply-Chain Logistics",
+      "category": "Projects",
+      "domainTag": "Humanitarian Relief",
+      "date": "Dec 2026",
+      "isoDate": "2026-12-01",
+      "readTime": "8 min read",
+      "metricLabel": "Adenzai Youth Jirga",
+      "featuredOnHome": true,
+      "summary": "Coordinating emergency supply chains, aid distribution, and field logistics for displaced communities during the Buner monsoon floods.",
+      "abstract": "Field operations report documenting rapid supply aggregation, road-access routing, and direct household aid verification led with Adenzai Youth Jirga during the Buner monsoon crisis.",
+      "methodology": "Real-time field dispatch tracking volunteer shifts, essential household packages, and displaced-family needs registries.",
+      "keyFindings": [
+        "Pre-sorted household kits and localized point-person ledgers prevented duplication across flood-affected villages.",
+        "Coordinated youth mobilization sustained rapid multi-day emergency aid delivery."
+      ],
+      "citation": "Khan, S. (2026). Adenzai Youth Jirga & Sufyan Nova Civic Archive."
+    },
+    {
+      "id": "slps-chakdara-curriculum",
+      "title": "Visual Biology Curriculum & Career Counseling at SLPS Chakdara",
+      "category": "Projects",
+      "domainTag": "Education Leadership",
+      "date": "Aug 2026",
+      "isoDate": "2026-08-19",
+      "readTime": "7 min read",
+      "metricLabel": "SLPS Chakdara",
+      "featuredOnHome": false,
+      "summary": "Lead biology curriculum design, conceptual blueprints, and acting educational counseling elevating science pathways in Chakdara.",
+      "abstract": "Combining classroom instruction with peer career counseling at Superior Lalazar Public School & College (SLPS Chakdara) to prepare students for competitive medical and university entrance pathways.",
+      "methodology": "Visual concept sheets, weekly peer mentorship clinics, and structured entrance-exam preparation workshops.",
+      "keyFindings": [
+        "Peer-mentorship cohorts boosted student confidence across biology fundamentals and competitive scholarship exams.",
+        "Integrated academic and career advising connected classroom learning to higher-education planning."
+      ],
+      "citation": "Khan, S. (2026). Sufyan Nova Education Systems Archive."
+    }
+  ],
+  "consultancyPrograms": [
+    {
+      "id": "track-admissions",
+      "track": "University Admissions",
+      "title": "Global University Admissions Strategy",
+      "audience": "Ambitious rural, regional & international applicants",
+      "duration": "End-to-End Cycle",
+      "description": "End-to-end roadmap for US and international applications (Common App, Scoir, DreamApply), school list building, and need-based financial aid navigation.",
+      "deliverables": [
+        "Common App, Scoir & DreamApply application architecture",
+        "Balanced global university list mapped to need-based aid",
+        "Application fee waivers & Medium of Instruction (MOI) waiver strategy",
+        "Full-ride international scholarship & interview preparation"
+      ]
+    },
+    {
+      "id": "track-mentorship",
+      "track": "Mentorship",
+      "title": "Narrative, Essay Craft & Profile Positioning",
+      "audience": "Students articulating authentic voice & impact",
+      "duration": "6–12 Week Intensive",
+      "description": "Turning raw personal experiences into compelling personal statements while structuring leadership, independent research, and community impact into a standout profile.",
+      "deliverables": [
+        "Personal statement hooks rooted in authentic human voice",
+        "Supplemental essay diagnostics without generic templates",
+        "Extracurricular & community impact positioning roadmap",
+        "Cohesive scholarly storytelling linking background to academic goals"
+      ]
+    },
+    {
+      "id": "track-research",
+      "track": "Research Collaboration",
+      "title": "Open Life Sciences & Visual Biology Collaboration",
+      "audience": "Pre-med scholars & open-science peers",
+      "duration": "8–16 Week Research Sprint",
+      "description": "Collaborative literature synthesis across neuroplasticity, public health surveillance, adolescent psychology, and visual biology blueprints.",
+      "deliverables": [
+        "Literature scoping across neurobiology & public health",
+        "Visual conceptual modeling for biology & genetics topics",
+        "Evidence synthesis tables and critical reading workshops",
+        "Open-access manuscript and resource co-development"
+      ]
+    }
+  ],
+  "portfolioInitiatives": [
+    {
+      "id": "port-slps-biology",
+      "title": "Lead Biology Teacher & Curriculum Designer — Superior Lalazar Public School & College (SLPS Chakdara)",
+      "category": "Curriculum",
+      "period": "Chakdara, Pakistan",
+      "organization": "SLPS Chakdara",
+      "impactMetric": "Visual Biology Curricula",
+      "summary": "Designed visual science curricula, conceptual blueprints, and peer-mentorship sessions to elevate biology education in a resource-limited setting.",
+      "imageUrl": "/src/assets/images/gallery_curriculum_lab_1796450444528.jpg",
+      "outcomes": [
+        "Translated complex molecular biology and genetics into visual conceptual blueprints requiring zero expensive lab infrastructure.",
+        "Facilitated structured peer-mentorship sessions to build conceptual mastery rather than rote memorization."
+      ]
+    },
+    {
+      "id": "port-counselor-mentor",
+      "title": "Acting Educational Counselor & Career Mentor — SLPS Chakdara & Non-Profit Initiatives",
+      "category": "Leadership",
+      "period": "Chakdara & Regional",
+      "organization": "SLPS Chakdara & Non-Profits",
+      "impactMetric": "Academic & Career Pathways",
+      "summary": "Guided fellow students through academic planning, competitive entrance prep, and higher education pathways.",
+      "imageUrl": "/src/assets/images/pillar_consultancy_library_1796450442751.jpg",
+      "outcomes": [
+        "Advised peers on competitive college entrance preparation, scholarship applications, and subject strategy.",
+        "Mentored students from resource-limited backgrounds on long-term higher education and global admissions planning."
+      ]
+    },
+    {
+      "id": "port-buner-relief",
+      "title": "Frontline Crisis Manager & Emergency Logistics Lead — Adenzai Youth Jirga (Buner Flood Relief)",
+      "category": "Relief Logistics",
+      "period": "Buner Monsoon Response",
+      "organization": "Adenzai Youth Jirga",
+      "impactMetric": "Buner Flood Relief Lead",
+      "summary": "Coordinated emergency supply chains, aid distribution, and field logistics for displaced communities during the Buner monsoon floods.",
+      "imageUrl": "/src/assets/images/gallery_relief_logistics_1796450444447.jpg",
+      "outcomes": [
+        "Managed emergency supply chain routing and on-the-ground distribution across flood-displaced communities.",
+        "Organized volunteer field logistics to deliver timely essentials directly to affected families."
+      ]
+    },
+    {
+      "id": "port-youth-jirga-kpk",
+      "title": "Two-Year Civic Advocacy Tenure — Youth Jirga Khyber Pakhtunkhwa (KPK)",
+      "category": "Leadership",
+      "period": "2-Year Tenure",
+      "organization": "Youth Jirga KPK",
+      "impactMetric": "National-Level Recognition",
+      "summary": "Earned national-level recognition for two years of youth advocacy, community mobilization, and regional civic leadership.",
+      "imageUrl": "/src/assets/images/hero_research_studio_1796450442653.jpg",
+      "outcomes": [
+        "Sustained two years of regional youth advocacy and grassroots community mobilization across Khyber Pakhtunkhwa.",
+        "Recognized at the national level for civic leadership and youth-led community engagement."
+      ]
+    },
+    {
+      "id": "port-distinctions",
+      "title": "Academic & Rhetorical Distinctions",
+      "category": "Distinctions",
+      "period": "Institutional Honors",
+      "organization": "Academic & Debate Awards",
+      "impactMetric": "Topped Entrance Exams 2x",
+      "summary": "Awarded Best Debater of Batch, Leader of the Batch, and Volunteer of the Year, alongside topping competitive college scholarship entrance exams twice.",
+      "imageUrl": "/src/assets/images/regenerated_image_1796453703810.png",
+      "outcomes": [
+        "Honored as Best Debater of Batch, Leader of the Batch, and Volunteer of the Year.",
+        "Ranked first in competitive college scholarship entrance examinations on two separate occasions."
+      ]
+    }
+  ],
+  "whatsappNumber": "",
+  "faqs": [
+    {
+      "id": "faq-01",
+      "category": "1-on-1 Sessions",
+      "question": "How do 1-on-1 WhatsApp and Video Call sessions work?",
+      "answer": "Sign into the Customer Portal with your Google account, pick either a curated Offer or submit a 1-on-1 Request with your preferred date, timezone, and WhatsApp number. Sufyan Khan personally confirms your slot and shares the direct WhatsApp voice/chat schedule or Google Meet link inside your dashboard and via email."
+    },
+    {
+      "id": "faq-02",
+      "category": "Fee Waivers",
+      "question": "Are fee waivers available for rural or under-resourced students?",
+      "answer": "Yes. Every core mentorship track offers a Scholarship Fee Waiver option during checkout, plus a dedicated 100% fee-waived Rural & Under-Resourced Scholar slot. You will also receive step-by-step guidance on university application fee waivers and Medium of Instruction (MOI) waivers."
+    },
+    {
+      "id": "faq-03",
+      "category": "Research",
+      "question": "Can high school or pre-medical students collaborate on life-science research?",
+      "answer": "Yes. Through our Open Life Sciences & Research Sprint, students learn how to scope peer-reviewed literature, build structured evidence matrices, and synthesize visual biological models in neuroplasticity, public health surveillance, or clinical psychology—even without wet-lab access."
+    },
+    {
+      "id": "faq-04",
+      "category": "Custom Offers",
+      "question": "What if I need a custom mentorship package for my timeline or budget?",
+      "answer": "Inside the Customer Portal, choose 'Request Custom Offer / 1-on-1 Call' to describe your target universities, deadlines, and support needs. We tailor a clear deliverable scope and timeline directly for you."
+    }
+  ],
+  "contact": {
+    "kicker": "05 — CONSULTANCY & CONTACT",
+    "title": "Start Your Journey",
+    "subtitle": "Whether you are proposing a life-science collaboration, seeking international university admissions guidance, or applying for scholarship and fee-waiver mentorship, reach out below.",
+    "email": "sufyan.novaenterprises.org@gmail.com",
+    "responseWindow": "24–48 Business Hours",
+    "equityNote": "Supporting rural & under-resourced scholars"
+  }
+}

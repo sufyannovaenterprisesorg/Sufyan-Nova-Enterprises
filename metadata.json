@@ -1,0 +1,6 @@
+{
+  "name": "Sufyan Nova Enterprises",
+  "description": "Academic research platform, student consultancy, and personal portfolio founded by Sufyan Khan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

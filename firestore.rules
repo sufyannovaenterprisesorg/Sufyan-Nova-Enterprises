@@ -1,0 +1,769 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core Helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 3 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isBootstrappedAdminEmail() {
+      return isVerifiedEmail() && (
+        request.auth.token.email == 'sufyankhansk133@gmail.com' ||
+        request.auth.token.email == 'sufyan.novaenterprises.org@gmail.com'
+      );
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdminEmail() || (
+        isVerifiedEmail() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isRestrictedUser() {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/customers/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/customers/$(request.auth.uid)).data.restricted == true;
+    }
+
+    // --- Inquiries Validation ---
+    function isValidTrack(track) {
+      return track is string && track in [
+        'Research Collaboration',
+        'University Admissions',
+        'Mentorship'
+      ];
+    }
+
+    function isValidInquiryStatus(status) {
+      return status is string && status in ['new', 'reviewed', 'replied'];
+    }
+
+    function isValidInquiryFields(data) {
+      return (
+        data.id is string && data.id.size() >= 4 && data.id.size() <= 64 && data.id.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 120 &&
+        data.email is string && data.email.size() >= 5 && data.email.size() <= 160 &&
+        isValidTrack(data.track) &&
+        data.message is string && data.message.size() >= 15 && data.message.size() <= 3000 &&
+        isValidInquiryStatus(data.status) &&
+        data.submittedAt is string && data.submittedAt.size() >= 4 && data.submittedAt.size() <= 40 &&
+        data.createdAt is timestamp
+      );
+    }
+
+    function isValidInquiryCreate(data, inquiryId) {
+      return (
+        data.keys().hasAll(['id', 'name', 'email', 'track', 'message', 'status', 'submittedAt', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'name', 'email', 'track', 'message', 'status', 'submittedAt', 'createdAt']) &&
+        isValidInquiryFields(data) &&
+        data.id == inquiryId &&
+        data.status == 'new' &&
+        data.createdAt == request.time
+      );
+    }
+
+    function isValidInquiryUpdate(data) {
+      return (
+        data.keys().hasAll(['id', 'name', 'email', 'track', 'message', 'status', 'submittedAt', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'name', 'email', 'track', 'message', 'status', 'submittedAt', 'createdAt', 'updatedAt']) &&
+        isValidInquiryFields(data) &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time &&
+        data.id == existing().id &&
+        data.name == existing().name &&
+        data.email == existing().email &&
+        data.track == existing().track &&
+        data.message == existing().message &&
+        data.submittedAt == existing().submittedAt &&
+        data.createdAt == existing().createdAt
+      );
+    }
+
+    // --- Offers Validation ---
+    function isValidOfferCategory(cat) {
+      return cat is string && cat in ['Admissions', 'Research', '1-on-1 Coaching', 'Resources'];
+    }
+
+    function isValidDeliveryMode(mode) {
+      return mode is string && mode in ['1-on-1 WhatsApp', '1-on-1 Call', 'Async Review', 'Cohort & Guide'];
+    }
+
+    function isValidOfferFields(data, offerId) {
+      return (
+        data.keys().hasAll([
+          'id', 'title', 'category', 'deliveryMode', 'priceUsd', 'billingLabel',
+          'duration', 'badge', 'summary', 'deliverables', 'feeWaiverAvailable',
+          'active', 'sortOrder', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'title', 'category', 'deliveryMode', 'priceUsd', 'billingLabel',
+          'duration', 'badge', 'summary', 'deliverables', 'feeWaiverAvailable',
+          'active', 'sortOrder', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id is string && data.id == offerId && data.id.size() >= 3 && data.id.size() <= 64 && data.id.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.title is string && data.title.size() >= 3 && data.title.size() <= 140 &&
+        isValidOfferCategory(data.category) &&
+        isValidDeliveryMode(data.deliveryMode) &&
+        data.priceUsd is number && data.priceUsd >= 0 && data.priceUsd <= 50000 &&
+        data.billingLabel is string && data.billingLabel.size() >= 2 && data.billingLabel.size() <= 60 &&
+        data.duration is string && data.duration.size() >= 2 && data.duration.size() <= 60 &&
+        data.badge is string && data.badge.size() <= 60 &&
+        data.summary is string && data.summary.size() >= 10 && data.summary.size() <= 500 &&
+        data.deliverables is list && data.deliverables.size() >= 1 && data.deliverables.size() <= 12 &&
+        data.deliverables[0] is string &&
+        data.feeWaiverAvailable is bool &&
+        data.active is bool &&
+        data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 1000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time
+      );
+    }
+
+    // --- Courses Validation ---
+    function isValidCourseCategory(cat) {
+      return cat is string && cat in ['IELTS', 'DET', 'SAT', 'Admissions', 'Research'];
+    }
+
+    function isValidCourseLevel(level) {
+      return level is string && level in ['Beginner', 'Intermediate', 'Advanced', 'All Levels'];
+    }
+
+    function isValidCourseFields(data, courseId) {
+      return (
+        data.keys().hasAll([
+          'id', 'title', 'category', 'level', 'priceUsd', 'originalPriceUsd',
+          'discountLabel', 'badge', 'duration', 'summary', 'deliverables',
+          'syllabusModules', 'resources', 'mockExamConfig', 'feeWaiverAvailable',
+          'active', 'sortOrder', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'title', 'category', 'level', 'priceUsd', 'originalPriceUsd',
+          'discountLabel', 'badge', 'duration', 'summary', 'deliverables',
+          'syllabusModules', 'resources', 'mockExamConfig', 'feeWaiverAvailable',
+          'active', 'sortOrder', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id is string && data.id == courseId && data.id.size() >= 3 && data.id.size() <= 64 && data.id.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.title is string && data.title.size() >= 3 && data.title.size() <= 140 &&
+        isValidCourseCategory(data.category) &&
+        isValidCourseLevel(data.level) &&
+        data.priceUsd is number && data.priceUsd >= 0 && data.priceUsd <= 50000 &&
+        data.originalPriceUsd is number && data.originalPriceUsd >= 0 && data.originalPriceUsd <= 50000 &&
+        data.discountLabel is string && data.discountLabel.size() <= 60 &&
+        data.badge is string && data.badge.size() <= 60 &&
+        data.duration is string && data.duration.size() >= 2 && data.duration.size() <= 60 &&
+        data.summary is string && data.summary.size() >= 10 && data.summary.size() <= 500 &&
+        data.deliverables is list && data.deliverables.size() >= 1 && data.deliverables.size() <= 12 &&
+        data.deliverables[0] is string &&
+        data.syllabusModules is list && data.syllabusModules.size() >= 1 && data.syllabusModules.size() <= 20 &&
+        data.syllabusModules[0] is map &&
+        data.resources is list && data.resources.size() <= 20 &&
+        (data.resources.size() == 0 || data.resources[0] is map) &&
+        data.mockExamConfig is map &&
+        data.feeWaiverAvailable is bool &&
+        data.active is bool &&
+        data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 1000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time
+      );
+    }
+
+    // --- Promo Coupons Validation ---
+    function isValidCouponFields(data, code) {
+      return (
+        data.keys().hasAll(['code', 'discountPercent', 'description', 'appliesTo', 'active', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['code', 'discountPercent', 'description', 'appliesTo', 'active', 'createdAt', 'updatedAt']) &&
+        data.code is string && data.code == code && data.code.size() >= 3 && data.code.size() <= 32 && data.code.matches('^[A-Z0-9_\\-]+$') &&
+        data.discountPercent is number && data.discountPercent >= 1 && data.discountPercent <= 100 &&
+        data.description is string && data.description.size() <= 160 &&
+        data.appliesTo is string && data.appliesTo in ['All', 'Courses', 'Offers'] &&
+        data.active is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time
+      );
+    }
+
+    // --- Customer Profile Validation ---
+    function isValidCustomerCreate(data, userId) {
+      return (
+        data.keys().hasAll([
+          'uid', 'name', 'email', 'whatsapp', 'countryCity',
+          'educationLevel', 'targetGoal', 'role', 'restricted',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'name', 'email', 'whatsapp', 'countryCity',
+          'educationLevel', 'academicLevel', 'targetGoal', 'role', 'restricted',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.uid is string && data.uid == userId &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.email is string && data.email.size() >= 5 && data.email.size() <= 160 &&
+        data.whatsapp is string && data.whatsapp.size() <= 32 &&
+        data.countryCity is string && data.countryCity.size() <= 120 &&
+        data.educationLevel is string && data.educationLevel.size() <= 80 &&
+        (!('academicLevel' in data) || (data.academicLevel is string && data.academicLevel.size() <= 80)) &&
+        data.targetGoal is string && data.targetGoal.size() <= 240 &&
+        data.role == 'student' &&
+        data.restricted == false &&
+        data.createdAt is timestamp &&
+        data.createdAt == request.time &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time
+      );
+    }
+
+    function isValidCustomerUpdate(data, userId) {
+      return (
+        data.keys().hasAll(['uid', 'name', 'email', 'whatsapp', 'targetGoal', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'uid', 'name', 'email', 'whatsapp', 'countryCity',
+          'educationLevel', 'academicLevel', 'targetGoal', 'role', 'restricted',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.uid is string && data.uid == userId &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.email is string && data.email.size() >= 5 && data.email.size() <= 160 &&
+        data.whatsapp is string && data.whatsapp.size() <= 32 &&
+        (!('countryCity' in data) || (data.countryCity is string && data.countryCity.size() <= 120)) &&
+        (!('educationLevel' in data) || (data.educationLevel is string && data.educationLevel.size() <= 80)) &&
+        (!('academicLevel' in data) || (data.academicLevel is string && data.academicLevel.size() <= 80)) &&
+        data.targetGoal is string && data.targetGoal.size() <= 240 &&
+        (!('role' in data) || (data.role is string && data.role in ['student', 'admin'])) &&
+        (!('restricted' in data) || data.restricted is bool) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time
+      );
+    }
+
+    // --- Enrollments Validation ---
+    function isValidEnrollmentPayment(method) {
+      return method is string && method in [
+        'Card / Payment Link',
+        'Bank Transfer / JazzCash',
+        'Scholarship Fee Waiver',
+        'Direct Checkout'
+      ];
+    }
+
+    function isValidEnrollmentStatus(status) {
+      return status is string && status in ['active', 'pending_review', 'revoked'];
+    }
+
+    function isValidEnrollmentFields(data, enrollmentId) {
+      return (
+        data.keys().hasAll([
+          'id', 'customerUid', 'customerName', 'customerEmail', 'courseId',
+          'courseTitle', 'courseCategory', 'amountPaidUsd', 'originalPriceUsd',
+          'couponCode', 'feeWaiver', 'paymentMethod', 'receiptNote',
+          'completedLessons', 'status', 'enrolledAt', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'customerUid', 'customerName', 'customerEmail', 'courseId',
+          'courseTitle', 'courseCategory', 'amountPaidUsd', 'originalPriceUsd',
+          'couponCode', 'feeWaiver', 'paymentMethod', 'receiptNote',
+          'completedLessons', 'status', 'enrolledAt', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id is string && data.id == enrollmentId && data.id.size() >= 4 && data.id.size() <= 64 && data.id.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.customerUid is string && data.customerUid.size() >= 4 && data.customerUid.size() <= 128 &&
+        data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 120 &&
+        data.customerEmail is string && data.customerEmail.size() >= 5 && data.customerEmail.size() <= 160 &&
+        data.courseId is string && data.courseId.size() >= 3 && data.courseId.size() <= 64 && data.courseId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.courseTitle is string && data.courseTitle.size() >= 3 && data.courseTitle.size() <= 140 &&
+        isValidCourseCategory(data.courseCategory) &&
+        data.amountPaidUsd is number && data.amountPaidUsd >= 0 && data.amountPaidUsd <= 50000 &&
+        data.originalPriceUsd is number && data.originalPriceUsd >= 0 && data.originalPriceUsd <= 50000 &&
+        data.couponCode is string && data.couponCode.size() <= 32 &&
+        data.feeWaiver is bool &&
+        isValidEnrollmentPayment(data.paymentMethod) &&
+        data.receiptNote is string && data.receiptNote.size() <= 300 &&
+        data.completedLessons is list && data.completedLessons.size() <= 60 &&
+        (data.completedLessons.size() == 0 || data.completedLessons[0] is string) &&
+        isValidEnrollmentStatus(data.status) &&
+        data.enrolledAt is string && data.enrolledAt.size() >= 4 && data.enrolledAt.size() <= 40 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time
+      );
+    }
+
+    // --- Mock Exam Attempt Validation ---
+    function isValidMockAttemptFields(data, attemptId) {
+      return (
+        data.keys().hasAll([
+          'id', 'customerUid', 'courseId', 'courseTitle', 'examType',
+          'durationSeconds', 'questions', 'userAnswers', 'overallScoreLabel',
+          'numericScore', 'bandBreakdown', 'feedback', 'mistakes',
+          'submittedAt', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'customerUid', 'courseId', 'courseTitle', 'examType',
+          'durationSeconds', 'questions', 'userAnswers', 'overallScoreLabel',
+          'numericScore', 'bandBreakdown', 'feedback', 'mistakes',
+          'submittedAt', 'createdAt'
+        ]) &&
+        data.id is string && data.id == attemptId && data.id.size() >= 4 && data.id.size() <= 64 && data.id.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.customerUid is string && data.customerUid.size() >= 4 && data.customerUid.size() <= 128 &&
+        data.courseId is string && data.courseId.size() >= 3 && data.courseId.size() <= 64 && data.courseId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.courseTitle is string && data.courseTitle.size() >= 3 && data.courseTitle.size() <= 140 &&
+        isValidCourseCategory(data.examType) &&
+        data.durationSeconds is number && data.durationSeconds >= 0 && data.durationSeconds <= 14400 &&
+        data.questions is list && data.questions.size() >= 1 && data.questions.size() <= 30 &&
+        data.questions[0] is map &&
+        data.userAnswers is list && data.userAnswers.size() <= 30 &&
+        (data.userAnswers.size() == 0 || data.userAnswers[0] is string) &&
+        data.overallScoreLabel is string && data.overallScoreLabel.size() >= 1 && data.overallScoreLabel.size() <= 60 &&
+        data.numericScore is number && data.numericScore >= 0 && data.numericScore <= 100 &&
+        data.bandBreakdown is list && data.bandBreakdown.size() <= 8 &&
+        (data.bandBreakdown.size() == 0 || data.bandBreakdown[0] is map) &&
+        data.feedback is string && data.feedback.size() >= 1 && data.feedback.size() <= 4000 &&
+        data.mistakes is list && data.mistakes.size() <= 30 &&
+        (data.mistakes.size() == 0 || data.mistakes[0] is map) &&
+        data.submittedAt is string && data.submittedAt.size() >= 4 && data.submittedAt.size() <= 40 &&
+        data.createdAt is timestamp &&
+        data.createdAt == request.time
+      );
+    }
+
+    // --- Bug Report Validation ---
+    function isValidBugCategory(cat) {
+      return cat is string && cat in [
+        'UI/Visual',
+        'Course/Exam',
+        'Payment/Cart',
+        'Account/Login',
+        'Other'
+      ];
+    }
+
+    function isValidBugStatus(status) {
+      return status is string && status in ['Open', 'In Progress', 'Resolved'];
+    }
+
+    function isValidBugScreenshot(val) {
+      return val is string && (
+        val == '' ||
+        (val.size() <= 260000 && val.matches('^data:image/(png|jpeg|jpg|webp);base64,[A-Za-z0-9+/=]+$'))
+      );
+    }
+
+    function isValidBugFields(data, bugId) {
+      return (
+        data.keys().hasAll([
+          'id', 'reporterUid', 'reporterName', 'reporterEmail', 'pageUrl',
+          'category', 'description', 'screenshotDataUrl', 'status', 'adminNotes',
+          'submittedAt', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'reporterUid', 'reporterName', 'reporterEmail', 'pageUrl',
+          'category', 'description', 'screenshotDataUrl', 'status', 'adminNotes',
+          'submittedAt', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id is string && data.id == bugId && data.id.size() >= 4 && data.id.size() <= 64 && data.id.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.reporterUid is string && data.reporterUid.size() >= 4 && data.reporterUid.size() <= 128 &&
+        data.reporterName is string && data.reporterName.size() >= 1 && data.reporterName.size() <= 120 &&
+        data.reporterEmail is string && data.reporterEmail.size() <= 160 &&
+        data.pageUrl is string && data.pageUrl.size() >= 1 && data.pageUrl.size() <= 400 &&
+        isValidBugCategory(data.category) &&
+        data.description is string && data.description.size() >= 10 && data.description.size() <= 3000 &&
+        isValidBugScreenshot(data.screenshotDataUrl) &&
+        isValidBugStatus(data.status) &&
+        data.adminNotes is string && data.adminNotes.size() <= 1000 &&
+        data.submittedAt is string && data.submittedAt.size() >= 4 && data.submittedAt.size() <= 40 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time
+      );
+    }
+
+    // --- Order Validation ---
+    function isValidPaymentMethod(method) {
+      return method is string && method in [
+        'Card / Payment Link',
+        'Bank Transfer / JazzCash',
+        'Scholarship Fee Waiver'
+      ];
+    }
+
+    function isValidOrderStatus(status) {
+      return status is string && status in [
+        'pending_confirmation',
+        'confirmed',
+        'scheduled',
+        'completed',
+        'cancelled'
+      ];
+    }
+
+    function isValidOrderFields(data, orderId) {
+      return (
+        data.keys().hasAll([
+          'id', 'customerUid', 'customerName', 'customerEmail', 'customerWhatsapp',
+          'offerId', 'offerTitle', 'deliveryMode', 'amountUsd', 'paymentMethod',
+          'preferredSchedule', 'notes', 'status', 'adminNotes', 'submittedAt',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'customerUid', 'customerName', 'customerEmail', 'customerWhatsapp',
+          'offerId', 'offerTitle', 'deliveryMode', 'amountUsd', 'paymentMethod',
+          'preferredSchedule', 'notes', 'status', 'adminNotes', 'submittedAt',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.id is string && data.id == orderId && data.id.size() >= 4 && data.id.size() <= 64 && data.id.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.customerUid is string && data.customerUid.size() >= 4 && data.customerUid.size() <= 128 &&
+        data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 120 &&
+        data.customerEmail is string && data.customerEmail.size() >= 5 && data.customerEmail.size() <= 160 &&
+        data.customerWhatsapp is string && data.customerWhatsapp.size() <= 32 &&
+        data.offerId is string && data.offerId.size() >= 3 && data.offerId.size() <= 64 && data.offerId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.offerTitle is string && data.offerTitle.size() >= 3 && data.offerTitle.size() <= 140 &&
+        isValidDeliveryMode(data.deliveryMode) &&
+        data.amountUsd is number && data.amountUsd >= 0 && data.amountUsd <= 50000 &&
+        isValidPaymentMethod(data.paymentMethod) &&
+        data.preferredSchedule is string && data.preferredSchedule.size() <= 160 &&
+        data.notes is string && data.notes.size() <= 2000 &&
+        isValidOrderStatus(data.status) &&
+        data.adminNotes is string && data.adminNotes.size() <= 1000 &&
+        data.submittedAt is string && data.submittedAt.size() >= 4 && data.submittedAt.size() <= 40 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time
+      );
+    }
+
+    // --- Offer Request / 1-on-1 Call Validation ---
+    function isValidRequestType(rt) {
+      return rt is string && rt in [
+        '1-on-1 WhatsApp Session',
+        '1-on-1 Video/Voice Call',
+        'Custom Offer Package'
+      ];
+    }
+
+    function isValidRequestTopic(topic) {
+      return topic is string && topic in [
+        'University Admissions',
+        'Research Collaboration',
+        'Essay & Narrative',
+        'Scholarship & Fee Waiver',
+        'Custom Mentorship'
+      ];
+    }
+
+    function isValidRequestStatus(status) {
+      return status is string && status in [
+        'requested',
+        'approved',
+        'scheduled',
+        'completed',
+        'declined'
+      ];
+    }
+
+    function isValidOfferRequestFields(data, requestId) {
+      return (
+        data.keys().hasAll([
+          'id', 'customerUid', 'customerName', 'customerEmail', 'whatsappNumber',
+          'requestType', 'topic', 'preferredDate', 'preferredTime', 'timezone',
+          'budgetNote', 'details', 'status', 'adminResponse', 'meetingLink',
+          'submittedAt', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'customerUid', 'customerName', 'customerEmail', 'whatsappNumber',
+          'requestType', 'topic', 'preferredDate', 'preferredTime', 'timezone',
+          'budgetNote', 'details', 'status', 'adminResponse', 'meetingLink',
+          'submittedAt', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id is string && data.id == requestId && data.id.size() >= 4 && data.id.size() <= 64 && data.id.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.customerUid is string && data.customerUid.size() >= 4 && data.customerUid.size() <= 128 &&
+        data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 120 &&
+        data.customerEmail is string && data.customerEmail.size() >= 5 && data.customerEmail.size() <= 160 &&
+        data.whatsappNumber is string && data.whatsappNumber.size() >= 6 && data.whatsappNumber.size() <= 32 &&
+        isValidRequestType(data.requestType) &&
+        isValidRequestTopic(data.topic) &&
+        data.preferredDate is string && data.preferredDate.size() >= 4 && data.preferredDate.size() <= 40 &&
+        data.preferredTime is string && data.preferredTime.size() >= 2 && data.preferredTime.size() <= 60 &&
+        data.timezone is string && data.timezone.size() >= 2 && data.timezone.size() <= 60 &&
+        data.budgetNote is string && data.budgetNote.size() <= 120 &&
+        data.details is string && data.details.size() >= 10 && data.details.size() <= 2500 &&
+        isValidRequestStatus(data.status) &&
+        data.adminResponse is string && data.adminResponse.size() <= 1000 &&
+        data.meetingLink is string && data.meetingLink.size() <= 300 &&
+        data.submittedAt is string && data.submittedAt.size() >= 4 && data.submittedAt.size() <= 40 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time
+      );
+    }
+
+    // --- Site Config CMS Validation ---
+    function isValidSiteConfigDoc(data) {
+      return (
+        data.keys().hasAll([
+          'brandName', 'founderName', 'themePresetId', 'whatsappNumber',
+          'sectionOrder', 'hiddenSections', 'hero', 'pillars',
+          'researchSection', 'consultancySection', 'portfolioSection',
+          'coreValuesHeader', 'coreValues', 'galleryHeader', 'gallery',
+          'publicationsHeader', 'publications', 'consultancyPrograms',
+          'portfolioInitiatives', 'faqs', 'contact', 'updatedAt', 'updatedBy'
+        ]) &&
+        data.keys().hasOnly([
+          'brandName', 'founderName', 'themePresetId', 'whatsappNumber',
+          'sectionOrder', 'hiddenSections', 'hero', 'pillars',
+          'researchSection', 'consultancySection', 'portfolioSection',
+          'coreValuesHeader', 'coreValues', 'galleryHeader', 'gallery',
+          'publicationsHeader', 'publications', 'consultancyPrograms',
+          'portfolioInitiatives', 'faqs', 'contact', 'updatedAt', 'updatedBy'
+        ]) &&
+        data.brandName is string && data.brandName.size() >= 2 && data.brandName.size() <= 80 &&
+        data.founderName is string && data.founderName.size() >= 2 && data.founderName.size() <= 80 &&
+        data.themePresetId is string && data.themePresetId.size() >= 2 && data.themePresetId.size() <= 40 &&
+        data.whatsappNumber is string && data.whatsappNumber.size() <= 32 &&
+        data.sectionOrder is list && data.sectionOrder.size() >= 1 && data.sectionOrder.size() <= 10 &&
+        data.sectionOrder[0] is string &&
+        data.hiddenSections is list && data.hiddenSections.size() <= 10 &&
+        data.hero is map &&
+        data.pillars is map &&
+        data.researchSection is map &&
+        data.consultancySection is map &&
+        data.portfolioSection is map &&
+        data.coreValuesHeader is map &&
+        data.coreValues is list && data.coreValues.size() >= 1 && data.coreValues.size() <= 20 &&
+        data.galleryHeader is map &&
+        data.gallery is list && data.gallery.size() >= 1 && data.gallery.size() <= 30 &&
+        data.publicationsHeader is map &&
+        data.publications is list && data.publications.size() >= 1 && data.publications.size() <= 40 &&
+        data.consultancyPrograms is list && data.consultancyPrograms.size() >= 1 && data.consultancyPrograms.size() <= 20 &&
+        data.portfolioInitiatives is list && data.portfolioInitiatives.size() >= 1 && data.portfolioInitiatives.size() <= 30 &&
+        data.faqs is list && data.faqs.size() <= 20 &&
+        data.contact is map &&
+        data.updatedAt is timestamp && data.updatedAt == request.time &&
+        data.updatedBy is string && data.updatedBy == request.auth.token.email && data.updatedBy.size() <= 160
+      );
+    }
+
+    // Connection health check path (no PII)
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // Admin registry (read-only from client SDK)
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+      allow write: if false;
+    }
+
+    // Published global website config & updates
+    match /siteConfig/{configId} {
+      allow get: if configId == 'main';
+      allow list: if false;
+      allow create, update: if configId == 'main' && isAdmin() && isValidSiteConfigDoc(incoming());
+      allow delete: if false;
+    }
+
+    // Offers Catalog
+    match /offers/{offerId} {
+      allow get: if isValidId(offerId) && (existing().active == true || isAdmin());
+      allow list: if resource.data.active == true || isAdmin();
+      allow create: if isValidId(offerId) && isAdmin() && isValidOfferFields(incoming(), offerId) &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(offerId) && isAdmin() && isValidOfferFields(incoming(), offerId) &&
+        incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(offerId) && isAdmin();
+    }
+
+    // Courses Catalog (Public reads active courses, Admin manages all)
+    match /courses/{courseId} {
+      allow get: if isValidId(courseId) && (existing().active == true || isAdmin());
+      allow list: if resource.data.active == true || isAdmin();
+      allow create: if isValidId(courseId) && isAdmin() && isValidCourseFields(incoming(), courseId) &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(courseId) && isAdmin() && isValidCourseFields(incoming(), courseId) &&
+        incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(courseId) && isAdmin();
+    }
+
+    // Promo Coupons (Signed-in can validate exact code via get, Admin manages all)
+    match /coupons/{code} {
+      allow get: if isValidId(code) && ((isSignedIn() && existing().active == true) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(code) && isAdmin() && isValidCouponFields(incoming(), code) &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(code) && isAdmin() && isValidCouponFields(incoming(), code) &&
+        incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(code) && isAdmin();
+    }
+
+    // Inquiries collection
+    match /inquiries/{inquiryId} {
+      allow get: if isValidId(inquiryId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(inquiryId) && isValidInquiryCreate(incoming(), inquiryId);
+      allow update: if isValidId(inquiryId) && isAdmin() && isValidInquiryUpdate(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isValidId(inquiryId) && isAdmin();
+    }
+
+    // Customer Profiles (strictly owner or admin; admin controls role & restricted flags)
+    match /customers/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) && isOwner(userId) && isValidCustomerCreate(incoming(), userId);
+      allow update: if isValidId(userId) && isValidCustomerUpdate(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().email == existing().email &&
+        incoming().createdAt == existing().createdAt && (
+          isAdmin() || (
+            isOwner(userId) &&
+            !isRestrictedUser() &&
+            (!('role' in existing()) || incoming().role == existing().role) &&
+            (!('restricted' in existing()) || incoming().restricted == existing().restricted) &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'whatsapp', 'countryCity', 'educationLevel', 'academicLevel', 'targetGoal', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // Course Enrollments (strictly scoped by customerUid or admin)
+    match /enrollments/{enrollmentId} {
+      allow get: if isValidId(enrollmentId) && (isAdmin() || (isSignedIn() && existing().customerUid == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.customerUid == request.auth.uid);
+      allow create: if isValidId(enrollmentId) && isSignedIn() && isValidEnrollmentFields(incoming(), enrollmentId) &&
+        !isRestrictedUser() &&
+        incoming().customerUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        (isAdmin() || incoming().status in ['active', 'pending_review']);
+      allow update: if isValidId(enrollmentId) && isValidEnrollmentFields(incoming(), enrollmentId) &&
+        incoming().id == existing().id &&
+        incoming().customerUid == existing().customerUid &&
+        incoming().createdAt == existing().createdAt && (
+          isAdmin() || (
+            isSignedIn() &&
+            !isRestrictedUser() &&
+            existing().customerUid == request.auth.uid &&
+            existing().status == 'active' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['completedLessons', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(enrollmentId) && isAdmin();
+    }
+
+    // AI Mock Exam Attempts (strictly scoped by customerUid or admin, immutable after create)
+    match /mockExamAttempts/{attemptId} {
+      allow get: if isValidId(attemptId) && (isAdmin() || (isSignedIn() && existing().customerUid == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.customerUid == request.auth.uid);
+      allow create: if isValidId(attemptId) && isSignedIn() && isValidMockAttemptFields(incoming(), attemptId) &&
+        !isRestrictedUser() &&
+        incoming().customerUid == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(attemptId) && isAdmin();
+    }
+
+    // Bug Reports (Public/Student validated create; strictly admin read/triage)
+    match /bugReports/{bugId} {
+      allow get: if isValidId(bugId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(bugId) && isValidBugFields(incoming(), bugId) &&
+        incoming().status == 'Open' &&
+        incoming().adminNotes == '' &&
+        incoming().createdAt == request.time &&
+        (
+          (isSignedIn() && incoming().reporterUid == request.auth.uid) ||
+          (!isSignedIn() && incoming().reporterUid == 'guest')
+        );
+      allow update: if isValidId(bugId) && isAdmin() && isValidBugFields(incoming(), bugId) &&
+        incoming().id == existing().id &&
+        incoming().reporterUid == existing().reporterUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNotes', 'updatedAt']);
+      allow delete: if isValidId(bugId) && isAdmin();
+    }
+
+    // Customer Orders
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && (isAdmin() || (isSignedIn() && existing().customerUid == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.customerUid == request.auth.uid);
+      allow create: if isValidId(orderId) && isSignedIn() && isValidOrderFields(incoming(), orderId) &&
+        !isRestrictedUser() &&
+        incoming().customerUid == request.auth.uid &&
+        incoming().status == 'pending_confirmation' &&
+        incoming().adminNotes == '' &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(orderId) && isValidOrderFields(incoming(), orderId) &&
+        incoming().id == existing().id &&
+        incoming().customerUid == existing().customerUid &&
+        incoming().createdAt == existing().createdAt && (
+          isAdmin() || (
+            isSignedIn() &&
+            !isRestrictedUser() &&
+            existing().customerUid == request.auth.uid &&
+            existing().status == 'pending_confirmation' &&
+            incoming().status == 'cancelled' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(orderId) && isAdmin();
+    }
+
+    // Custom Offer & 1-on-1 WhatsApp / Call Requests
+    match /offerRequests/{requestId} {
+      allow get: if isValidId(requestId) && (isAdmin() || (isSignedIn() && existing().customerUid == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.customerUid == request.auth.uid);
+      allow create: if isValidId(requestId) && isSignedIn() && isValidOfferRequestFields(incoming(), requestId) &&
+        !isRestrictedUser() &&
+        incoming().customerUid == request.auth.uid &&
+        incoming().status == 'requested' &&
+        incoming().adminResponse == '' &&
+        incoming().meetingLink == '' &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(requestId) && isValidOfferRequestFields(incoming(), requestId) &&
+        incoming().id == existing().id &&
+        incoming().customerUid == existing().customerUid &&
+        incoming().createdAt == existing().createdAt && (
+          isAdmin() || (
+            isSignedIn() &&
+            !isRestrictedUser() &&
+            existing().customerUid == request.auth.uid &&
+            existing().status == 'requested' &&
+            incoming().status == 'declined' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(requestId) && isAdmin();
+    }
+  }
+}
